@@ -16,7 +16,7 @@ export const GAME = {
   /** Daily puzzle #1 is on this date. */
   dailyEpoch: '2026-11-29',
   /** Link added to shared results. Empty: the web page's own address (in the app: no link). Set it to the store page later. */
-  shareUrl: '',
+  shareUrl: 'https://albi-zeqollari.github.io/tessel/',
 
   ads: {
     /**
