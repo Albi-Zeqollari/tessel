@@ -14,7 +14,7 @@ export const GAME = {
   /** Hints for solving the daily puzzle. */
   dailyHintReward: 1,
   /** Daily puzzle #1 is on this date. */
-  dailyEpoch: '2026-12-01',
+  dailyEpoch: '2026-11-29',
 
   ads: {
     /**
