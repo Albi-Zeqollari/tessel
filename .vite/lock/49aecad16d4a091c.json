@@ -1,0 +1,14 @@
+{
+  "command": "dev",
+  "root": "/Users/albizeqollari/Developer/tessel",
+  "configFile": null,
+  "mode": "development",
+  "pid": 5130,
+  "startTime": "darwin:Sun Nov 29 18:17:26 2026",
+  "urls": {
+    "local": [
+      "http://localhost:5180/"
+    ],
+    "network": []
+  }
+}
