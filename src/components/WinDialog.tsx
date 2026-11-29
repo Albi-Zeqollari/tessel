@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { GAME } from '../config';
 import { useLang } from '../lang';
+import { isNative, shareResult } from '../native';
 import { starsFor } from '../progress';
 import { Dialog } from './Dialog';
 import type { GameMode } from './Game';
@@ -23,18 +24,9 @@ export function WinDialog({ mode, label, taps, par, best, onNext, onReplay, onMe
   const stars = starsFor(taps, par);
 
   async function share() {
-    const url = `${window.location.origin}${window.location.pathname}`;
+    const url = GAME.shareUrl || (isNative ? '' : `${window.location.origin}${window.location.pathname}`);
     const text = t('share.text', { label, stars: '★'.repeat(stars) + '☆'.repeat(3 - stars), taps, par });
-    try {
-      if (navigator.share) {
-        await navigator.share({ text, url });
-        return;
-      }
-      await navigator.clipboard.writeText(`${text}\n${url}`);
-      setCopied(true);
-    } catch {
-      /* the player cancelled the share sheet */
-    }
+    if ((await shareResult(text, url)) === 'copied') setCopied(true);
   }
 
   return (

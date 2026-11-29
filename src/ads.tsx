@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { GAME } from './config';
 import { useLang } from './lang';
+import { admobInterstitial, admobRewarded, initAdMob, isNative } from './native';
 import { setAdPlaying } from './sound';
 
 /*
@@ -8,7 +9,7 @@ import { setAdPlaying } from './sound';
  *   - demo: a labelled placeholder overlay (no network, no tracking)
  *   - h5:   Google AdSense H5 Games Ads (Ad Placement API: adBreak / adConfig) on the web
  *   - none: no ads
- * In the Capacitor app, replace the provider with AdMob calls (README).
+ * Inside the Android/iOS app, AdMob is used instead (src/native.ts).
  *
  * rewarded() resolves to:
  *   'rewarded'    the player watched the whole ad: give the reward
@@ -176,7 +177,8 @@ export function AdsProvider({ children }: { children: ReactNode }) {
   const h5Ready = useRef(false);
 
   useEffect(() => {
-    if (GAME.ads.provider === 'h5') h5Ready.current = loadH5();
+    if (isNative) void initAdMob();
+    else if (GAME.ads.provider === 'h5') h5Ready.current = loadH5();
   }, []);
 
   const showDemo = useCallback(
@@ -196,11 +198,13 @@ export function AdsProvider({ children }: { children: ReactNode }) {
   const value = useMemo<AdsContextValue>(
     () => ({
       rewarded: async (placement) => {
+        if (isNative) return admobRewarded();
         if (GAME.ads.provider === 'demo') return showDemo('reward');
         if (GAME.ads.provider === 'h5' && h5Ready.current) return h5Rewarded(placement);
         return 'unavailable';
       },
       interstitial: async (placement) => {
+        if (isNative) return admobInterstitial();
         if (GAME.ads.provider === 'demo') await showDemo('interstitial');
         else if (GAME.ads.provider === 'h5' && h5Ready.current) await h5Interstitial(placement);
       },

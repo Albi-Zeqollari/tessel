@@ -3,3 +3,8 @@ dist
 .DS_Store
 *.log
 
+
+# Native projects: generated web copy (rebuilt by `npx cap sync`)
+android/app/src/main/assets/public
+ios/App/App/public
+ios/build

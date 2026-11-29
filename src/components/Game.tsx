@@ -5,7 +5,7 @@ import { hint, isSolved, tap, type Shape } from '../engine';
 import { useLang } from '../lang';
 import { dailyPuzzle, levelPuzzle, newShapesAt } from '../levels';
 import { dailyIndex, starsFor, useProgress } from '../progress';
-import { playHint, playTap, playUndo, playWin, vibrate } from '../sound';
+import { haptic, playHint, playTap, playUndo, playWin } from '../sound';
 import { Board } from './Board';
 import { Dialog, Toast } from './Dialog';
 import { HowToDialog } from './HowTo';
@@ -59,11 +59,11 @@ export function Game({ mode, onExit, onNextLevel }: Props) {
     setHistory((h) => [...h, next]);
     setLastTap({ i, id: ++tapId.current });
     setHintIndex(null);
-    vibrate();
+    void haptic();
     if (isSolved(next)) {
       setWon(true);
       playWin();
-      vibrate(30);
+      void haptic(true);
       if (mode.kind === 'daily') completeDaily(mode.date, taps + 1, puzzle.par);
       else completeLevel(level, taps + 1, puzzle.par);
       winTimer.current = window.setTimeout(() => setModal('win'), 1100);

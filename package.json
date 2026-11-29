@@ -8,13 +8,28 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --no-warnings scripts/test-engine.ts"
+    "test": "node --experimental-strip-types --no-warnings scripts/test-engine.ts",
+    "app:sync": "npm run build && cap sync",
+    "android": "npm run app:sync && cap open android",
+    "android:apk": "npm run app:sync && cd android && ./gradlew assembleDebug",
+    "android:bundle": "npm run app:sync && cd android && ./gradlew bundleRelease",
+    "ios": "npm run app:sync && cap open ios",
+    "icons": "capacitor-assets generate --android --ios --iconBackgroundColor '#0d1024' --iconBackgroundColorDark '#0d1024' --splashBackgroundColor '#0d1024' --splashBackgroundColorDark '#0d1024'"
   },
   "dependencies": {
+    "@capacitor-community/admob": "^8.5.1",
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/core": "^8.6.3",
+    "@capacitor/haptics": "^8.0.2",
+    "@capacitor/ios": "^8.6.3",
+    "@capacitor/share": "^8.0.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^8.6.3",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",

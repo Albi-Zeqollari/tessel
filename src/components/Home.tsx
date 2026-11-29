@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { GAME } from '../config';
 import { LANG_NAMES, type Lang } from '../i18n';
 import { useLang } from '../lang';
+import { adPrivacyRequired, initAdMob, isNative, showAdPrivacyOptions } from '../native';
 import { dailyIndex, todayIso, useProgress } from '../progress';
 import { HowToDialog } from './HowTo';
 import { BulbIcon, CalendarIcon, GridIcon, HelpIcon, PlayIcon, SoundIcon } from './Icons';
@@ -27,6 +28,11 @@ export function Home({ onPlay, onDaily, onLevels }: Props) {
   const { t, lang, setLang } = useLang();
   const { progress, streak, setSound, markHowToSeen } = useProgress();
   const [howTo, setHowTo] = useState(false);
+  // Where ad consent applies (EEA, UK...), Google requires a way to change the choice later.
+  const [showAdPrivacy, setShowAdPrivacy] = useState(false);
+  useEffect(() => {
+    if (isNative) void initAdMob().then(() => setShowAdPrivacy(adPrivacyRequired()));
+  }, []);
   const today = todayIso();
   const dailyDone = !!progress.daily[today];
   const current = progress.unlocked;
@@ -107,6 +113,11 @@ export function Home({ onPlay, onDaily, onLevels }: Props) {
           </select>
         </label>
         <a href="privacy.html">{t('home.privacy')}</a>
+        {showAdPrivacy && (
+          <button type="button" className="link-btn" onClick={() => void showAdPrivacyOptions()}>
+            {t('home.adPrivacy')}
+          </button>
+        )}
       </footer>
 
       {howTo && (

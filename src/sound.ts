@@ -63,10 +63,4 @@ export function playHint() {
   note(1174.66, 0.08, 0.18, 0.05);
 }
 
-export function vibrate(ms = 8) {
-  try {
-    navigator.vibrate?.(ms);
-  } catch {
-    /* not supported (iOS Safari) */
-  }
-}
+export { haptic } from './native';
